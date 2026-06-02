@@ -27,10 +27,10 @@ namespace ConsoleApp1
                 .RegisterDbContextFactory<TestContext>()
                 .AddQueryType(q =>
                 {
-                    q.Field("test").Argument("ids", a => a.Type<NonNullType<ListType<NonNullType<StringType>>>>()).Resolve(async (rc, ct) =>
+                    q.Field("test").Resolve(async (rc, ct) =>
                         await rc.DataLoader<ITestEntityByIdDataLoader>()
                             .Select(rc.Selection)
-                            .LoadRequiredAsync(rc.ArgumentValue<string[]>("ids"), cancellationToken: ct));
+                            .LoadRequiredAsync("1", cancellationToken: ct));
                 }).AddConsoleApp1Types();
             IServiceProvider serviceProvider = service.BuildServiceProvider();
 
@@ -38,15 +38,15 @@ namespace ConsoleApp1
 
             string query = """
                 query ($value: Boolean!){ 
-                    t1:test(ids: ["1"]){
+                    t1:test{
                         id
                         name
                     }
-                    t2:test(ids: ["2"]) @include(if: true){
+                    t2:test @include(if: true){
                         id
                         name
                     }
-                    t3:test(ids: ["3"]) @include(if: $value){
+                    t3:test @include(if: $value){
                         id
                         name
                     }
@@ -90,10 +90,7 @@ namespace ConsoleApp1
         {
             base.OnModelCreating(modelBuilder);
 
-            modelBuilder.Entity<TestEntity>().HasData(
-                new TestEntity { Id = "1", Name = "Test Entity 1" },
-                new TestEntity { Id = "2", Name = "Test Entity 2" },
-                new TestEntity { Id = "3", Name = "Test Entity 3" });
+            modelBuilder.Entity<TestEntity>().HasData(new TestEntity { Id = "1", Name = "Test Entity" });
         }
     }
 
