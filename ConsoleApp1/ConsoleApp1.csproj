@@ -5,14 +5,15 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<HcVersion>16.0.11</HcVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="HotChocolate.AspNetCore" Version="16.0.11" />
-		<PackageReference Include="HotChocolate.Data.EntityFramework" Version="16.0.11" />
-		<PackageReference Include="HotChocolate.Types.Analyzers" Version="16.0.11" />
+		<PackageReference Include="HotChocolate.AspNetCore" Version="$(HcVersion)" />
+		<PackageReference Include="HotChocolate.Data.EntityFramework" Version="$(HcVersion)" />
+		<PackageReference Include="HotChocolate.Types.Analyzers" Version="$(HcVersion)" />
 
-		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.7" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.8" />
 	</ItemGroup>
 
 </Project>

@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<HcVersion>16.4.0-p.7</HcVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="HotChocolate.AspNetCore" Version="$(HcVersion)" />
+		<PackageReference Include="HotChocolate.Data.EntityFramework" Version="$(HcVersion)" />
+		<PackageReference Include="HotChocolate.Types.Analyzers" Version="$(HcVersion)" />
+
+		<PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.8" />
+	</ItemGroup>
+
+</Project>
